@@ -45,3 +45,10 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## SWBCS prototype
+
+- Prototype data lives in memory in `src/lib/swbcs-store.tsx`, seeded from `src/lib/swbcs-data.ts`; no backend yet. Why: it is a clickable prototype, not a production app.
+- Rules that decide feedback, workload level and resource matching are pure functions in `src/lib/swbcs-logic.ts`, tested in `src/test/swbcs-logic.test.ts`. Why: screens stay presentational and the rules stay testable.
+- The app uses a fixed `TODAY` from `swbcs-logic.ts` instead of the real clock. Why: sample deadlines stay meaningful and server and browser render the same.
+- Student screens are children of the pathless `src/routes/_student.tsx` layout; `/` is the login screen without the navigation.

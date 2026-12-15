@@ -10,33 +10,117 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as StudentRouteImport } from './routes/_student'
+import { Route as StudentCheckInRouteImport } from './routes/_student/check-in'
+import { Route as StudentCompetencyRouteImport } from './routes/_student/competency'
+import { Route as StudentDashboardRouteImport } from './routes/_student/dashboard'
+import { Route as StudentGoalsRouteImport } from './routes/_student/goals'
+import { Route as StudentResourcesRouteImport } from './routes/_student/resources'
+import { Route as StudentWorkloadRouteImport } from './routes/_student/workload'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudentRoute = StudentRouteImport.update({
+  id: '/_student',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentCheckInRoute = StudentCheckInRouteImport.update({
+  id: '/check-in',
+  path: '/check-in',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentCompetencyRoute = StudentCompetencyRouteImport.update({
+  id: '/competency',
+  path: '/competency',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentDashboardRoute = StudentDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentGoalsRoute = StudentGoalsRouteImport.update({
+  id: '/goals',
+  path: '/goals',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentResourcesRoute = StudentResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentWorkloadRoute = StudentWorkloadRouteImport.update({
+  id: '/workload',
+  path: '/workload',
+  getParentRoute: () => StudentRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/check-in': typeof StudentCheckInRoute
+  '/competency': typeof StudentCompetencyRoute
+  '/dashboard': typeof StudentDashboardRoute
+  '/goals': typeof StudentGoalsRoute
+  '/resources': typeof StudentResourcesRoute
+  '/workload': typeof StudentWorkloadRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/check-in': typeof StudentCheckInRoute
+  '/competency': typeof StudentCompetencyRoute
+  '/dashboard': typeof StudentDashboardRoute
+  '/goals': typeof StudentGoalsRoute
+  '/resources': typeof StudentResourcesRoute
+  '/workload': typeof StudentWorkloadRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_student': typeof StudentRouteWithChildren
+  '/_student/check-in': typeof StudentCheckInRoute
+  '/_student/competency': typeof StudentCompetencyRoute
+  '/_student/dashboard': typeof StudentDashboardRoute
+  '/_student/goals': typeof StudentGoalsRoute
+  '/_student/resources': typeof StudentResourcesRoute
+  '/_student/workload': typeof StudentWorkloadRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/check-in'
+    | '/competency'
+    | '/dashboard'
+    | '/goals'
+    | '/resources'
+    | '/workload'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/check-in'
+    | '/competency'
+    | '/dashboard'
+    | '/goals'
+    | '/resources'
+    | '/workload'
+  id:
+    | '__root__'
+    | '/'
+    | '/_student'
+    | '/_student/check-in'
+    | '/_student/competency'
+    | '/_student/dashboard'
+    | '/_student/goals'
+    | '/_student/resources'
+    | '/_student/workload'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  StudentRoute: typeof StudentRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +132,82 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_student': {
+      id: '/_student'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof StudentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_student/check-in': {
+      id: '/_student/check-in'
+      path: '/check-in'
+      fullPath: '/check-in'
+      preLoaderRoute: typeof StudentCheckInRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/_student/competency': {
+      id: '/_student/competency'
+      path: '/competency'
+      fullPath: '/competency'
+      preLoaderRoute: typeof StudentCompetencyRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/_student/dashboard': {
+      id: '/_student/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof StudentDashboardRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/_student/goals': {
+      id: '/_student/goals'
+      path: '/goals'
+      fullPath: '/goals'
+      preLoaderRoute: typeof StudentGoalsRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/_student/resources': {
+      id: '/_student/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof StudentResourcesRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/_student/workload': {
+      id: '/_student/workload'
+      path: '/workload'
+      fullPath: '/workload'
+      preLoaderRoute: typeof StudentWorkloadRouteImport
+      parentRoute: typeof StudentRoute
+    }
   }
 }
 
+interface StudentRouteChildren {
+  StudentCheckInRoute: typeof StudentCheckInRoute
+  StudentCompetencyRoute: typeof StudentCompetencyRoute
+  StudentDashboardRoute: typeof StudentDashboardRoute
+  StudentGoalsRoute: typeof StudentGoalsRoute
+  StudentResourcesRoute: typeof StudentResourcesRoute
+  StudentWorkloadRoute: typeof StudentWorkloadRoute
+}
+
+const StudentRouteChildren: StudentRouteChildren = {
+  StudentCheckInRoute: StudentCheckInRoute,
+  StudentCompetencyRoute: StudentCompetencyRoute,
+  StudentDashboardRoute: StudentDashboardRoute,
+  StudentGoalsRoute: StudentGoalsRoute,
+  StudentResourcesRoute: StudentResourcesRoute,
+  StudentWorkloadRoute: StudentWorkloadRoute,
+}
+
+const StudentRouteWithChildren =
+  StudentRoute._addFileChildren(StudentRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  StudentRoute: StudentRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
