@@ -13,6 +13,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
 import { ADVISOR, SHARE_OPTIONS, type ShareKey } from "@/lib/swbcs-data";
 import { useSwbcs } from "@/lib/swbcs-store";
 
@@ -99,26 +100,30 @@ export function SharingCard() {
           </DialogHeader>
           <div className="space-y-3">
             {SHARE_OPTIONS.map((o) => (
-              <label key={o.key} className="flex items-start gap-3 rounded-lg border p-3">
+              <div key={o.key} className="flex items-start gap-3 rounded-lg border p-3">
                 <Checkbox
+                  id={`share-${o.key}`}
                   checked={draft.includes(o.key)}
                   onCheckedChange={(c) => toggle(o.key, c === true)}
                   className="mt-0.5"
                 />
-                <span>
-                  <span className="block text-sm font-medium">{o.label}</span>
-                  <span className="block text-xs text-muted-foreground">{o.hint}</span>
-                </span>
-              </label>
+                <div>
+                  <Label htmlFor={`share-${o.key}`}>{o.label}</Label>
+                  <p className="mt-1 text-xs text-muted-foreground">{o.hint}</p>
+                </div>
+              </div>
             ))}
-            <label className="flex items-start gap-3 pt-1 text-sm">
+            <div className="flex items-start gap-3 pt-1">
               <Checkbox
+                id="share-consent"
                 checked={consent}
                 onCheckedChange={(c) => setConsent(c === true)}
                 className="mt-0.5"
               />
-              <span>I agree to share the selected information with my advisor.</span>
-            </label>
+              <Label htmlFor="share-consent" className="leading-snug">
+                I agree to share the selected information with my advisor.
+              </Label>
+            </div>
             {error ? (
               <p role="alert" className="text-xs font-medium text-destructive">
                 {error}

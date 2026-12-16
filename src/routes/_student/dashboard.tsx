@@ -146,9 +146,9 @@ function Dashboard() {
               <YAxis domain={[1, 5]} ticks={[1, 2, 3, 4, 5]} tickLine={false} axisLine={false} />
               <ChartTooltip content={<ChartTooltipContent />} />
               <ChartLegend content={<ChartLegendContent />} />
-              <Line dataKey="stress" stroke="var(--color-stress)" strokeWidth={2} dot={{ r: 3 }} />
-              <Line dataKey="sleep" stroke="var(--color-sleep)" strokeWidth={2} dot={{ r: 3 }} />
-              <Line
+              <Line isAnimationActive={false} dataKey="stress" stroke="var(--color-stress)" strokeWidth={2} dot={{ r: 3 }} />
+              <Line isAnimationActive={false} dataKey="sleep" stroke="var(--color-sleep)" strokeWidth={2} dot={{ r: 3 }} />
+              <Line isAnimationActive={false}
                 dataKey="motivation"
                 stroke="var(--color-motivation)"
                 strokeWidth={2}

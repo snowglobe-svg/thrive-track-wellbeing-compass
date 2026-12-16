@@ -53,7 +53,7 @@ function CompetencyPage() {
     current: draft[c.key],
     previous: baseline[c.key],
   }));
-  const focus = [...COMPETENCIES].sort((a, b) => draft[a.key] - draft[b.key]).slice(0, 2);
+  const focus = COMPETENCIES.toSorted((a, b) => draft[a.key] - draft[b.key]).slice(0, 2);
 
   return (
     <>
@@ -105,8 +105,8 @@ function CompetencyPage() {
                 <PolarAngleAxis dataKey="name" tick={{ fontSize: 11 }} />
                 <PolarRadiusAxis domain={[0, 5]} tick={false} axisLine={false} />
                 <ChartTooltip content={<ChartTooltipContent />} />
-                <Radar dataKey="previous" stroke="var(--color-previous)" fill="var(--color-previous)" fillOpacity={0.15} />
-                <Radar dataKey="current" stroke="var(--color-current)" fill="var(--color-current)" fillOpacity={0.3} />
+                <Radar isAnimationActive={false} dataKey="previous" stroke="var(--color-previous)" fill="var(--color-previous)" fillOpacity={0.15} />
+                <Radar isAnimationActive={false} dataKey="current" stroke="var(--color-current)" fill="var(--color-current)" fillOpacity={0.3} />
                 <ChartLegend content={<ChartLegendContent />} />
               </RadarChart>
             </ChartContainer>

@@ -33,7 +33,6 @@ import {
   formatDate,
   sortByDeadline,
   workloadSummary,
-  type TaskStatus,
 } from "@/lib/swbcs-logic";
 import { useSwbcs } from "@/lib/swbcs-store";
 
@@ -131,7 +130,10 @@ function WorkloadPage() {
                     <NativeSelect
                       aria-label={`Status of ${t.title}`}
                       value={t.status}
-                      onChange={(e) => setTaskStatus(t.id, e.target.value as TaskStatus)}
+                      onChange={(e) => {
+                        const next = TASK_STATUSES.find((v) => v === e.target.value);
+                        if (next) setTaskStatus(t.id, next);
+                      }}
                       className="h-8 w-32 text-xs"
                     >
                       {TASK_STATUSES.map((s) => (
@@ -162,7 +164,7 @@ function WorkloadPage() {
                   tickFormatter={(v: string) => (v.length > 16 ? `${v.slice(0, 15)}…` : v)}
                 />
                 <ChartTooltip content={<ChartTooltipContent />} />
-                <Bar dataKey="hours" fill="var(--color-hours)" radius={6} />
+                <Bar isAnimationActive={false} dataKey="hours" fill="var(--color-hours)" radius={6} />
               </BarChart>
             </ChartContainer>
           ) : (

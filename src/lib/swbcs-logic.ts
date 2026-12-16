@@ -143,7 +143,7 @@ export function workloadSummary(tasks: Task[], today: string = TODAY): WorkloadS
 
 /** Open tasks first by nearest deadline, finished ones last. */
 export function sortByDeadline(tasks: Task[]): Task[] {
-  return [...tasks].sort((a, b) => {
+  return tasks.toSorted((a, b) => {
     const doneA = a.status === "Done" ? 1 : 0;
     const doneB = b.status === "Done" ? 1 : 0;
     return doneA - doneB || toDay(a.deadline) - toDay(b.deadline);

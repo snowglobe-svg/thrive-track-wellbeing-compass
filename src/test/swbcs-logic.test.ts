@@ -76,6 +76,6 @@ describe("resource matching", () => {
 
   it("matches a heavy workload and a hard check-in to time, overwhelm, rest and advising", () => {
     const needs = suggestedNeeds({ ...calm, stress: 4, sleep: 2 }, "Heavy");
-    expect(needs.sort()).toEqual(["advising", "balance", "overwhelmed", "time"]);
+    expect(needs.toSorted()).toEqual(["advising", "balance", "overwhelmed", "time"]);
   });
 });

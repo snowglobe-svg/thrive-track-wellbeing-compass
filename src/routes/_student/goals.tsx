@@ -145,7 +145,10 @@ function GoalCard({ goal }: { goal: Goal }) {
           <NativeSelect
             id={`status-${goal.id}`}
             value={goal.status}
-            onChange={(e) => setStatus(e.target.value as GoalStatus)}
+            onChange={(e) => {
+              const next = GOAL_STATUSES.find((v) => v === e.target.value);
+              if (next) setStatus(next);
+            }}
           >
             {GOAL_STATUSES.map((s) => (
               <option key={s}>{s}</option>
@@ -167,7 +170,10 @@ function GoalCard({ goal }: { goal: Goal }) {
           <NativeSelect
             id={`reminder-${goal.id}`}
             value={goal.reminder}
-            onChange={(e) => updateGoal(goal.id, { reminder: e.target.value as ReminderFrequency })}
+            onChange={(e) => {
+              const next = REMINDER_FREQUENCIES.find((v) => v === e.target.value);
+              if (next) updateGoal(goal.id, { reminder: next });
+            }}
           >
             {REMINDER_FREQUENCIES.map((f) => (
               <option key={f}>{f}</option>
@@ -294,7 +300,10 @@ function CreateGoalDialog({ preset }: { preset: CompetencyKey | undefined }) {
               <NativeSelect
                 id="goal-reminder"
                 value={reminder}
-                onChange={(e) => setReminder(e.target.value as ReminderFrequency)}
+                onChange={(e) => {
+                  const next = REMINDER_FREQUENCIES.find((v) => v === e.target.value);
+                  if (next) setReminder(next);
+                }}
               >
                 {REMINDER_FREQUENCIES.map((f) => (
                   <option key={f}>{f}</option>

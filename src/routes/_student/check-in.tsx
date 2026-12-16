@@ -235,7 +235,7 @@ function History() {
             </tr>
           </thead>
           <tbody>
-            {[...checkIns].reverse().map((c) => (
+            {checkIns.toReversed().map((c) => (
               <tr key={c.week} className="border-b last:border-0">
                 <td className="py-2.5 pr-3 font-medium">{c.week}</td>
                 {INDICATORS.map((i) => (
